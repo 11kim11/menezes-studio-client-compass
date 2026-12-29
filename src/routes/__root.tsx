@@ -16,7 +16,6 @@ import { WhatsAppIcon } from "@/components/site/brand";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
 import { RevealObserver } from "@/components/site/reveal-observer";
-import { TouchTrail } from "@/components/site/touch-trail";
 import { whatsappUrl } from "@/lib/site";
 import displayFont from "@/assets/fonts/cormorant-garamond-latin.woff2.asset.json";
 import bodyFont from "@/assets/fonts/manrope-latin.woff2.asset.json";
@@ -152,7 +151,6 @@ function RootComponent() {
         Pular para o conteúdo
       </a>
       <RevealObserver />
-      <TouchTrail />
       <SiteHeader />
       <main id="conteudo">
         <Outlet />
