@@ -11,41 +11,83 @@ const BENEFITS = [
   { icon: Target, label: "Presença digital profissional" },
 ];
 
+// Fixed positions so server and browser render the same gold dust.
+const DUST = [
+  { left: "8%", top: "78%", delay: "0s", duration: "10s", drift: "24px" },
+  { left: "22%", top: "92%", delay: "2.5s", duration: "12s", drift: "-18px" },
+  { left: "41%", top: "70%", delay: "5s", duration: "9s", drift: "30px" },
+  { left: "58%", top: "88%", delay: "1.2s", duration: "11s", drift: "-26px" },
+  { left: "71%", top: "64%", delay: "6.5s", duration: "13s", drift: "16px" },
+  { left: "84%", top: "82%", delay: "3.6s", duration: "10s", drift: "-22px" },
+  { left: "93%", top: "58%", delay: "8s", duration: "12s", drift: "12px" },
+];
+
 export function Hero() {
   return (
     <section id="inicio" className="relative isolate overflow-hidden bg-emerald-ink">
-      <img
-        src={backdrop.url}
-        alt=""
-        width={1600}
-        height={900}
-        fetchPriority="high"
-        className="absolute inset-0 -z-20 size-full object-cover object-[78%_100%] opacity-70 lg:opacity-100"
-      />
+      <div className="hero-parallax absolute inset-0 -z-20">
+        <img
+          src={backdrop.url}
+          alt=""
+          width={1600}
+          height={900}
+          fetchPriority="high"
+          className="hero-backdrop size-full object-cover object-[78%_100%] opacity-70 lg:opacity-100"
+        />
+      </div>
       <div className="absolute inset-0 -z-10 bg-linear-to-b from-emerald-ink/80 via-emerald-ink/40 to-background lg:bg-linear-to-r lg:from-emerald-ink lg:via-emerald-ink/70 lg:to-transparent" />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-t from-background to-transparent" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
+        {DUST.map((dust) => (
+          <span
+            key={dust.left}
+            className="dust"
+            style={
+              {
+                left: dust.left,
+                top: dust.top,
+                "--delay": dust.delay,
+                "--duration": dust.duration,
+                "--drift": dust.drift,
+              } as CSSProperties
+            }
+          />
+        ))}
+      </div>
 
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 pt-32 pb-24 sm:px-8 lg:min-h-[min(100svh,58rem)] lg:grid-cols-[1.1fr_0.9fr] lg:gap-8 lg:pt-36 lg:pb-28">
         <div className="max-w-2xl min-w-0">
           <p className="hero-in eyebrow before:hidden max-sm:after:hidden">Estúdio digital para negócios locais</p>
-          <h1
-            className="hero-in mt-6 font-display text-[clamp(2.6rem,11.5vw,5.5rem)] leading-[0.95] font-semibold tracking-tight uppercase"
-            style={{ "--delay": "0.1s" } as CSSProperties}
-          >
-            Sua loja
-            <span className="block text-gold-gradient">vendendo</span>
-            pelo celular
+          <h1 className="mt-6 font-display text-[clamp(2.6rem,11.5vw,5.5rem)] leading-[0.95] font-semibold tracking-tight uppercase">
+            <span className="line-mask">
+              <span className="line-rise" style={{ "--delay": "0.15s" } as CSSProperties}>
+                Sua loja{" "}
+              </span>
+            </span>
+            <span className="line-mask">
+              <span
+                className="line-rise gold-shimmer"
+                style={{ "--delay": "0.3s" } as CSSProperties}
+              >
+                vendendo{" "}
+              </span>
+            </span>
+            <span className="line-mask">
+              <span className="line-rise" style={{ "--delay": "0.45s" } as CSSProperties}>
+                pelo celular
+              </span>
+            </span>
           </h1>
           <p
             className="hero-in mt-7 max-w-xl text-base leading-relaxed text-foreground/85 sm:text-lg"
-            style={{ "--delay": "0.25s" } as CSSProperties}
+            style={{ "--delay": "0.75s" } as CSSProperties}
           >
             Criamos páginas e lojas digitais para negócios locais venderem mais: um site moderno,
             rápido e pronto para atrair clientes direto pelo celular.
           </p>
           <div
             className="hero-in mt-9 flex flex-col gap-4 sm:flex-row sm:items-center"
-            style={{ "--delay": "0.4s" } as CSSProperties}
+            style={{ "--delay": "0.95s" } as CSSProperties}
           >
             <WhatsAppButton className="w-full px-4 text-sm sm:w-auto sm:px-7 sm:text-base">
               Solicitar orçamento no WhatsApp
@@ -61,7 +103,7 @@ export function Hero() {
 
           <ul
             className="hero-in mt-12 grid max-w-lg grid-cols-3 divide-x divide-border border-t border-border pt-6"
-            style={{ "--delay": "0.55s" } as CSSProperties}
+            style={{ "--delay": "1.15s" } as CSSProperties}
           >
             {BENEFITS.map(({ icon: Icon, label }) => (
               <li key={label} className="px-3 first:pl-0 last:pr-0 sm:px-5">
@@ -75,6 +117,10 @@ export function Hero() {
         </div>
 
         <div className="relative flex min-w-0 justify-center pb-10 lg:justify-end lg:pr-16">
+          <div
+            aria-hidden="true"
+            className="hero-glow absolute top-1/2 left-1/2 -z-10 size-[26rem] -translate-x-1/2 -translate-y-1/2 rounded-full lg:left-[42%] lg:size-[34rem]"
+          />
           <PhoneShowcase />
         </div>
       </div>

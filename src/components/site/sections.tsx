@@ -18,7 +18,7 @@ import {
   Laptop,
   type LucideIcon,
 } from "lucide-react";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import beleza from "@/assets/demo-beleza.webp.asset.json";
 import decor from "@/assets/demo-decor.webp.asset.json";
@@ -236,7 +236,7 @@ export function Process() {
         <ol className="relative mt-16 grid gap-10 lg:grid-cols-5 lg:gap-6">
           <span
             aria-hidden="true"
-            className="absolute top-0 bottom-0 left-7 w-px bg-border lg:top-7 lg:right-[10%] lg:bottom-auto lg:left-[10%] lg:h-px lg:w-auto"
+            className="draw-line absolute top-0 bottom-0 left-7 w-px bg-gold-text/50 lg:top-7 lg:right-[10%] lg:bottom-auto lg:left-[10%] lg:h-px lg:w-auto"
           />
           {STEPS.map(({ icon: Icon, title, text }, index) => (
             <li
@@ -312,7 +312,7 @@ export function Projects() {
           {DEMOS.map((demo) => (
             <li key={demo.store} className="reveal group">
               <figure>
-                <div className="overflow-hidden rounded-lg border border-gold/40 bg-emerald-deep shadow-[var(--shadow-deep)] transition-transform duration-700 group-hover:-translate-y-2">
+                <div className="reveal-clip overflow-hidden rounded-lg border border-gold/40 bg-emerald-deep shadow-[var(--shadow-deep)] transition-transform duration-700 group-hover:-translate-y-2">
                   <div className="flex items-center gap-1.5 border-b border-border px-3 py-2">
                     <span className="size-1.5 rounded-full bg-gold/70" />
                     <span className="size-1.5 rounded-full bg-gold/40" />
@@ -476,11 +476,12 @@ export function FinalCta() {
     <section className="relative isolate overflow-hidden bg-emerald-ink">
       <div
         aria-hidden="true"
-        className="absolute top-1/2 left-1/2 -z-10 size-[46rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/25"
+        className="ring-drift absolute top-1/2 left-1/2 -z-10 size-[46rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/25"
       />
       <div
         aria-hidden="true"
-        className="absolute top-1/2 left-1/2 -z-10 size-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/15"
+        style={{ "--delay": "-4.5s" } as CSSProperties}
+        className="ring-drift absolute top-1/2 left-1/2 -z-10 size-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/15"
       />
       <div className="reveal mx-auto max-w-4xl px-5 py-24 text-center sm:px-8 lg:py-36">
         <p className="eyebrow">Vamos começar</p>

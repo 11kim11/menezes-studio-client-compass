@@ -134,14 +134,14 @@ function StoreScreen() {
         <ShoppingCart className="size-4" />
       </div>
 
-      <div className="relative min-h-0 flex-1">
+      <div className="relative min-h-0 flex-1 overflow-hidden">
         <img
           src={bag.url}
           alt=""
           width={600}
           height={800}
           fetchPriority="high"
-          className="size-full object-cover"
+          className="screen-zoom size-full object-cover"
         />
         <div className="absolute inset-0 bg-linear-to-t from-emerald-ink/85 via-emerald-ink/10 to-transparent" />
         <div className="absolute inset-x-4 bottom-4">

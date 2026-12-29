@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { WhatsAppIcon } from "@/components/site/brand";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
+import { RevealObserver } from "@/components/site/reveal-observer";
 import { whatsappUrl } from "@/lib/site";
 import displayFont from "@/assets/fonts/cormorant-garamond-latin.woff2.asset.json";
 import bodyFont from "@/assets/fonts/manrope-latin.woff2.asset.json";
@@ -149,6 +150,7 @@ function RootComponent() {
       >
         Pular para o conteúdo
       </a>
+      <RevealObserver />
       <SiteHeader />
       <main id="conteudo">
         <Outlet />
@@ -159,7 +161,7 @@ function RootComponent() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Falar com a Menezes Studio no WhatsApp"
-        className="fixed right-4 bottom-4 z-40 flex size-14 items-center justify-center rounded-full bg-gold-gradient text-emerald-ink shadow-gold transition-transform duration-300 hover:scale-105 sm:right-6 sm:bottom-6"
+        className="pulse-ring fixed right-4 bottom-4 z-40 flex size-14 items-center justify-center rounded-full bg-gold-gradient text-emerald-ink shadow-gold transition-transform duration-300 hover:scale-105 sm:right-6 sm:bottom-6"
       >
         <WhatsAppIcon className="size-7" />
       </a>

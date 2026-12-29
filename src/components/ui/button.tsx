@@ -16,7 +16,7 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        gold: "bg-gold-gradient text-emerald-ink font-semibold shadow-gold hover:brightness-110 hover:-translate-y-0.5 transition-[filter,transform] duration-300",
+        gold: "gold-sheen relative overflow-hidden bg-gold-gradient text-emerald-ink font-semibold shadow-gold hover:brightness-110 hover:-translate-y-0.5 transition-[filter,transform] duration-300",
         "outline-gold":
           "border border-gold/70 text-gold bg-transparent hover:bg-gold hover:text-emerald-ink",
       },
