@@ -77,7 +77,7 @@ const STORE_BENEFITS = [
 
 export function About() {
   return (
-    <section id="sobre" className="theme-ivory">
+    <section id="sobre" className="bg-background">
       <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div className="reveal">
@@ -148,7 +148,7 @@ const SERVICES: { icon: LucideIcon; title: string; text: string }[] = [
 
 export function Services() {
   return (
-    <section id="servicos" className="relative bg-background">
+    <section id="servicos" className="relative bg-emerald-ink">
       <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
         <SectionHeading
           eyebrow="Nossos serviços"
@@ -225,7 +225,7 @@ const STEPS: { icon: LucideIcon; title: string; text: string }[] = [
 
 export function Process() {
   return (
-    <section id="como-funciona" className="theme-ivory">
+    <section id="como-funciona" className="bg-background">
       <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
         <SectionHeading
           eyebrow="Como funciona"
@@ -243,7 +243,7 @@ export function Process() {
               key={title}
               className="reveal relative grid grid-cols-[auto_minmax(0,1fr)] gap-5 lg:block lg:text-center"
             >
-              <span className="relative z-10 flex size-14 shrink-0 items-center justify-center rounded-full bg-primary text-gold ring-8 ring-background lg:mx-auto">
+              <span className="relative z-10 flex size-14 shrink-0 items-center justify-center rounded-full border border-gold/60 bg-card text-gold ring-8 ring-background lg:mx-auto">
                 <Icon className="size-6" strokeWidth={1.5} />
               </span>
               <div className="min-w-0 lg:mt-6">
@@ -377,7 +377,7 @@ const SEGMENTS: { icon: LucideIcon; label: string }[] = [
 
 export function Segments() {
   return (
-    <section id="segmentos" className="theme-ivory border-y border-border">
+    <section id="segmentos" className="border-y border-border bg-background">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[auto_1fr] lg:gap-16">
         <h2 className="reveal font-display text-4xl leading-none font-semibold uppercase lg:border-r lg:border-border lg:pr-16">
           Segmentos
@@ -433,7 +433,7 @@ export const FAQ_ITEMS = [
 
 export function Faq() {
   return (
-    <section id="faq" className="theme-ivory">
+    <section id="faq" className="bg-emerald-ink">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:py-28">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading
@@ -443,7 +443,7 @@ export function Faq() {
             description="Não achou o que procurava? Fale com a gente — respondemos pelo WhatsApp."
           />
           <WhatsAppButton
-            variant="default"
+            variant="outline-gold"
             size="lg"
             className="reveal mt-8 h-12"
             message="Olá! Vim pelo site da Menezes Studio e tenho uma dúvida."

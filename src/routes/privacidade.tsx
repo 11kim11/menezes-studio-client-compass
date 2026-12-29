@@ -63,7 +63,7 @@ const SECTIONS = [
 
 function PrivacyPage() {
   return (
-    <article className="theme-ivory">
+    <article className="bg-background">
       <div className="mx-auto max-w-3xl px-5 pt-36 pb-24 sm:px-8">
         <p className="eyebrow before:hidden">Privacidade</p>
         <h1 className="mt-5 font-display text-5xl leading-none font-semibold uppercase sm:text-6xl">

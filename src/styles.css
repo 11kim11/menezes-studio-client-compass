@@ -35,8 +35,7 @@
 
 /*
  * Menezes Studio design system.
- * Base theme = deep emerald with gold accents. `.theme-ivory` re-points the same
- * tokens for the light editorial sections, so components never hard-code colours.
+ * Deep emerald with gold accents on every section; no light sections (owner's choice).
  */
 
 @theme inline {
@@ -142,31 +141,6 @@
   --sidebar-accent-foreground: var(--accent-foreground);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
-}
-
-/* Light editorial sections */
-.theme-ivory {
-  color-scheme: light;
-  --background: var(--ivory);
-  --foreground: var(--emerald-deep);
-  --card: oklch(0.985 0.005 95);
-  --card-foreground: var(--emerald-deep);
-  --popover: var(--card);
-  --popover-foreground: var(--card-foreground);
-  --primary: var(--emerald-deep);
-  --primary-foreground: var(--ivory);
-  --secondary: oklch(0.93 0.012 95);
-  --secondary-foreground: var(--emerald-deep);
-  --muted: oklch(0.93 0.012 95);
-  --muted-foreground: oklch(0.38 0.03 172);
-  --accent: oklch(0.92 0.02 95);
-  --accent-foreground: var(--emerald-deep);
-  --border: oklch(0.207 0.043 175 / 16%);
-  --input: oklch(0.207 0.043 175 / 30%);
-  --ring: var(--emerald-deep);
-  --gold-text: oklch(0.52 0.095 78);
-  background-color: var(--background);
-  color: var(--foreground);
 }
 
 @layer base {
