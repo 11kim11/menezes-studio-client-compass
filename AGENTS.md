@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Colours, fonts and motion are tokens/classes in `src/styles.css`; light sections use the `.theme-ivory` scope instead of hard-coded colours. Why: one palette, two surfaces.
+- Fonts are self-hosted `@font-face` files uploaded as assets (`src/assets/fonts`); no remote font or script hosts. Why: privacy (LGPD) and a strict Content-Security-Policy.
+- Security headers come from `src/lib/security-headers.ts`, applied in `src/server.ts`; the strict CSP and frame lock apply only on public hosts, never on Lovable previews. Why: the editor embeds previews in an iframe.
+- The quote form has no backend: `src/lib/quote.ts` validates and builds a WhatsApp message client-side. Why: no personal data is stored.
+- Business constants (WhatsApp number, service list) live in `src/lib/site.ts`. Why: single source for every CTA.
