@@ -22,6 +22,20 @@ const DUST = [
   { left: "93%", top: "58%", delay: "8s", duration: "12s", drift: "12px" },
 ];
 
+// Headline split into letters, each numbered so the cascade runs left to right.
+let letterCount = 0;
+const HEADLINE = [
+  { text: "Sua loja", gold: false },
+  { text: "vendendo", gold: true },
+  { text: "pelo celular", gold: false },
+].map((line) => ({
+  ...line,
+  words: line.text.split(" ").map((text) => ({
+    text,
+    letters: Array.from(text, (char) => ({ char, index: letterCount++ })),
+  })),
+}));
+
 export function Hero() {
   return (
     <section id="inicio" className="relative isolate overflow-hidden bg-emerald-ink">
@@ -59,24 +73,27 @@ export function Hero() {
         <div className="max-w-2xl min-w-0">
           <p className="hero-in eyebrow before:hidden max-sm:after:hidden">Estúdio digital para negócios locais</p>
           <h1 className="mt-6 font-display text-[clamp(2.6rem,11.5vw,5.5rem)] leading-[0.95] font-semibold tracking-tight uppercase">
-            <span className="line-mask">
-              <span className="line-rise" style={{ "--delay": "0.15s" } as CSSProperties}>
-                Sua loja{" "}
+            <span className="sr-only">{HEADLINE.map((line) => line.text).join(" ")}</span>
+            {HEADLINE.map((line) => (
+              <span key={line.text} aria-hidden="true" className="line-mask">
+                {line.words.map((word, wordIndex) => (
+                  <span key={word.text}>
+                    {wordIndex > 0 ? " " : null}
+                    <span className="inline-block whitespace-nowrap">
+                      {word.letters.map((letter) => (
+                        <span
+                          key={letter.index}
+                          className={line.gold ? "letter gold-shimmer" : "letter"}
+                          style={{ "--i": letter.index } as CSSProperties}
+                        >
+                          {letter.char}
+                        </span>
+                      ))}
+                    </span>
+                  </span>
+                ))}
               </span>
-            </span>
-            <span className="line-mask">
-              <span
-                className="line-rise gold-shimmer"
-                style={{ "--delay": "0.3s" } as CSSProperties}
-              >
-                vendendo{" "}
-              </span>
-            </span>
-            <span className="line-mask">
-              <span className="line-rise" style={{ "--delay": "0.45s" } as CSSProperties}>
-                pelo celular
-              </span>
-            </span>
+            ))}
           </h1>
           <p
             className="hero-in mt-7 max-w-xl text-base leading-relaxed text-foreground/85 sm:text-lg"

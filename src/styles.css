@@ -464,8 +464,10 @@ html[data-reveal="io"] .reveal-clip.is-visible {
   margin-bottom: -0.08em;
 }
 
-.line-rise {
-  display: block;
+.letter {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  will-change: transform;
 }
 
 .gold-shimmer {
@@ -519,12 +521,29 @@ html[data-reveal="io"] .reveal-clip.is-visible {
   opacity: 0;
 }
 
-@keyframes line-rise {
+@keyframes letter-in {
   from {
-    transform: translateY(115%) rotate(4deg);
+    opacity: 0;
+    transform: translateY(115%) rotate(14deg) scale(0.8);
+  }
+  55% {
+    opacity: 1;
   }
   to {
+    opacity: 1;
     transform: none;
+  }
+}
+
+/* Uses translate so it never fights the entrance transform. */
+@keyframes letter-wave {
+  0%,
+  12%,
+  100% {
+    translate: 0 0;
+  }
+  5% {
+    translate: 0 -0.09em;
   }
 }
 
@@ -619,14 +638,17 @@ html[data-reveal="io"] .reveal-clip.is-visible {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .line-rise {
-    animation: line-rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s) both;
+  .letter {
+    animation:
+      letter-in 0.95s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 45ms + 150ms) both,
+      letter-wave 7s ease-in-out calc(var(--i, 0) * 70ms + 3.2s) infinite;
   }
 
-  .line-rise.gold-shimmer {
+  .letter.gold-shimmer {
     animation:
-      line-rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s) both,
-      gold-shimmer 6s ease-in-out 1.6s infinite;
+      letter-in 0.95s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 45ms + 150ms) both,
+      letter-wave 7s ease-in-out calc(var(--i, 0) * 70ms + 3.2s) infinite,
+      gold-shimmer 6s ease-in-out calc(var(--i, 0) * 90ms + 1s) infinite;
   }
 
   .hero-backdrop {
